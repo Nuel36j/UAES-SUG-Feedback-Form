@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 
 from core.database import get_db
 from core.rate_limit import RateLimiter
@@ -27,7 +28,11 @@ def submit_feedback(
     data: SugFeedbackCreate,
     db: Session = Depends(get_db),
 ):
-    crud_feedback.create_feedback(db, data)
+    try:
+        crud_feedback.create_feedback(db, data)
+    except IntegrityError:
+        db.rollback()
+        # duplicate submission, treat as success
     return {"message": "Thank you, your feedback has been submitted anonymously"}
 
 

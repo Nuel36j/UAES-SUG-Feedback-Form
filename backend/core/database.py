@@ -3,7 +3,11 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from core.config import settings
 
-engine = create_engine(settings.DATABASE_URL)
+engine = create_engine(
+    settings.DATABASE_URL,
+    pool_pre_ping=True,   # tests the connection before using it, replaces dead ones
+    pool_recycle=300,     # recycle connections after 5 minutes
+)
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
 

@@ -206,5 +206,4 @@ The table stores only the answers and the submission time. Names, emails, studen
 ## Not included yet
 
 - Database migrations
-- Idempotency keys to prevent duplicate submissions on retry
 - Multiple admin accounts
