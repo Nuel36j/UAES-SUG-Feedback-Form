@@ -13,7 +13,12 @@ class Settings(BaseSettings):
 
     ADMIN_USERNAME: str = os.getenv("ADMIN_USERNAME")
     ADMIN_PASSWORD_HASH: str = os.getenv("ADMIN_PASSWORD_HASH")
+    CORS_ORIGINS:str= os.getenv("CORS_ORIGINS")
 
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+    
     model_config = SettingsConfigDict(env_file=".env")
 
 
