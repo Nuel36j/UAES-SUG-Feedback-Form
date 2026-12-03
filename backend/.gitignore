@@ -1,0 +1,15 @@
+# Environment files (secrets: database URL, SECRET_KEY, admin password hash)
+.env
+.env.*
+!.env.example
+
+# Python / backend
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.sqlite3
