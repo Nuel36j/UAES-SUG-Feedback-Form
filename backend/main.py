@@ -17,7 +17,8 @@ app.include_router(admin_router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list, # add your deployed frontend URL too
+    allow_origins=settings.cors_origins_list, 
+    allow_credentials=True,
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
