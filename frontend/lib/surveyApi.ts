@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://uaes-sug-feedback-form-api.onrender.com";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://uaes-sug-feedback-form.pxxlspace.cv";
 
 export async function submitSurvey(
   answers: Record<string, string | number>
