@@ -1,6 +1,6 @@
 import type { Feedback } from "@/types/feedback";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://uaes-sug-feedback-form-api.onrender.com";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://uaes-sug-feedback-form.pxxlspace.cv";
 const TOKEN_KEY = "admin_token";
 
 export class UnauthorizedError extends Error {}
